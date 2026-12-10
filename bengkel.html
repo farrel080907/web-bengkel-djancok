@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DJANCOK SPEEDHOUSE</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        orange: { 500: '#f97316', 600: '#ea580c' }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Link ke file CSS Eksternal -->
+    <link rel="stylesheet" href="bengkel.css">
+</head>
+
+<body
+    class="bg-[#121212] text-gray-200 min-h-screen flex flex-col justify-between selection:bg-orange-500 selection:text-white">
+
+    <!-- Navbar / Header dengan Logo Gambar dan Teks -->
+    <header class="border-b border-gray-800 bg-[#121212]/90 sticky top-0 z-40 backdrop-blur-md">
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div class="flex items-center gap-3.5">
+                <div
+                    class="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center">
+                    <img src="DSH.jpeg" alt="DJANCOK SPEEDHOUSE"
+                        class="w-full h-full object-contain rounded-lg">
+                </div>
+                <div>
+                    <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white flex items-center gap-2">
+                        DJANCOK <span class="text-orange-500">SPEEDHOUSE</span>
+                    </h1>
+                    <p class="text-xs sm:text-sm text-gray-400 mt-0.5">
+                        Servis motor — sistem antrian online & booking
+                    </p>
+                </div>
+            </div>
+
+            <div
+                class="hidden md:flex items-center gap-2 bg-gray-900 border border-gray-800 px-3.5 py-2 rounded-xl text-xs text-gray-300">
+                <span class="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse"></span>
+                <span>Bengkel Buka &bull; Siap Melayani</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO dengan VIDEO BACKGROUND -->
+    <section class="hero-bg relative overflow-hidden border-b border-gray-800 min-h-[70vh] flex items-center">
+        <video id="heroVideo" class="cine-video absolute inset-0 w-full h-full object-cover" autoplay muted loop playsinline preload="auto" poster="video/hero-poster.jpg">
+            <source src="video/bengkel.mp4" type="video/mp4">
+        </video>
+        <div class="absolute inset-0 bg-gradient-to-r from-[#121212] via-[#121212]/70 to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#121212] via-transparent to-[#121212]/40"></div>
+        <div class="cine-vignette absolute inset-0 pointer-events-none"></div>
+        <div class="cine-grain absolute inset-0 pointer-events-none"></div>
+        <div class="speed-lines absolute inset-0 pointer-events-none opacity-60"></div>
+        <div class="letterbox letterbox-top"></div>
+        <div class="letterbox letterbox-bottom"></div>
+        <button id="muteBtn" onclick="toggleHeroSound()" title="Suara video" class="absolute bottom-6 right-5 z-20 bg-black/50 hover:bg-orange-600 border border-white/20 text-white w-10 h-10 rounded-full backdrop-blur transition-colors">
+            <i class="fa-solid fa-volume-xmark"></i>
+        </button>
+        <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-32">
+            <p class="reveal text-orange-500 text-xs sm:text-sm font-semibold tracking-[0.3em] uppercase mb-3">Servis Motor &bull; Cepat &bull; Rapi</p>
+            <h2 class="reveal cine-title text-4xl sm:text-7xl font-extrabold text-white leading-[1.05] max-w-2xl" style="--d:.1s">
+                ALERGI <span class="text-orange-500 glow-text">MOTOR PELAN.</span>
+            </h2>
+            <p class="reveal text-gray-300 mt-4 max-w-lg text-sm sm:text-base" style="--d:.2s">Ambil nomor antrian online, tinggal datang, motor langsung ditangani mekanik.</p>
+            <div class="reveal flex flex-wrap gap-3 mt-8" style="--d:.3s">
+                <a href="#antrianForm" class="bg-orange-600 hover:bg-orange-700 text-white font-semibold px-6 py-3 rounded-lg shadow-lg transition-all hover:-translate-y-0.5 flex items-center gap-2 animate-pulse-slow">
+                    <i class="fa-solid fa-ticket"></i> Ambil Antrian
+                </a>
+                <button onclick="openVideoModal('video/bengkel.mp4')" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold px-6 py-3 rounded-lg backdrop-blur transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-circle-play text-orange-500"></i> Lihat Bengkel Kami
+                </button>
+            </div>
+            <div class="reveal grid grid-cols-3 gap-4 max-w-md mt-12" style="--d:.4s">
+                <div><div class="text-2xl sm:text-3xl font-bold text-white"><span data-count="500">0</span>+</div><div class="text-xs text-gray-400">Motor Terlayani</div></div>
+                <div><div class="text-2xl sm:text-3xl font-bold text-white"><span data-count="5">0</span></div><div class="text-xs text-gray-400">Mekanik Ahli</div></div>
+                <div><div class="text-2xl sm:text-3xl font-bold text-white"><span data-count="98">0</span>%</div><div class="text-xs text-gray-400">Pelanggan Puas</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Running text -->
+    <div class="overflow-hidden border-b border-gray-800 bg-orange-600 py-2">
+        <div class="marquee-track text-xs sm:text-sm font-bold tracking-widest text-black uppercase">
+            <span>&#9873; Servis Rutin &bull; Ganti Oli &bull; Tune Up &bull; Servis Rem &bull; Ban &amp; Velg &bull; Alergi Motor Pelan &bull;&nbsp;</span>
+            <span>&#9873; Servis Rutin &bull; Ganti Oli &bull; Tune Up &bull; Servis Rem &bull; Ban &amp; Velg &bull; Alergi Motor Pelan &bull;&nbsp;</span>
+        </div>
+    </div>
+
+    <!-- Konten Utama -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-grow grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+        <!-- Form Ambil Antrian -->
+        <section class="reveal lg:col-span-5 bg-[#18181b] border border-gray-800 rounded-xl p-6 shadow-xl h-fit">
+            <div class="flex items-center justify-between mb-6 pb-4 border-b border-gray-800">
+                <h2 class="text-lg font-semibold text-orange-500 uppercase tracking-wider flex items-center gap-2">
+                    <i class="fa-solid fa-ticket-simple"></i> Ambil Antrian
+                </h2>
+                <span
+                    class="text-xs bg-orange-500/10 text-orange-400 border border-orange-500/20 px-2.5 py-1 rounded-full font-medium">
+                    Online Booking
+                </span>
+            </div>
+
+            <form id="antrianForm" class="space-y-4">
+                <div>
+                    <label for="nama" class="block text-sm font-medium text-gray-300 mb-1.5">Nama Pelanggan</label>
+                    <input type="text" id="nama" required
+                        class="w-full bg-[#111827] border border-gray-700 rounded-lg px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:border-orange-500 transition-colors text-sm"
+                        placeholder="Contoh: Budi Santoso">
+                </div>
+
+                <div>
+                    <label for="kendaraan" class="block text-sm font-medium text-gray-300 mb-1.5">Kendaraan</label>
+                    <input type="text" id="kendaraan" required
+                        class="w-full bg-[#111827] border border-gray-700 rounded-lg px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:border-orange-500 transition-colors text-sm"
+                        placeholder="Contoh: Honda Vario 2021">
+                </div>
+
+                <div>
+                    <label for="plat" class="block text-sm font-medium text-gray-300 mb-1.5">Plat Nomor</label>
+                    <input type="text" id="plat" required
+                        class="w-full bg-[#111827] border border-gray-700 rounded-lg px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:border-orange-500 transition-colors text-sm uppercase font-mono"
+                        placeholder="Contoh: B 1234 XYZ">
+                </div>
+
+                <div>
+                    <label for="layanan" class="block text-sm font-medium text-gray-300 mb-1.5">Pilih Layanan</label>
+                    <select id="layanan" required
+                        class="w-full bg-[#111827] border border-gray-700 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-orange-500 transition-colors text-sm">
+                        <option value="" disabled selected>Pilih Layanan Servis</option>
+                        <option value="Servis Rutin">Servis Rutin</option>
+                        <option value="Ganti Oli">Ganti Oli Mesin/Gardan</option>
+                        <option value="Servis Rem">Servis & Cek Rem</option>
+                        <option value="Tune Up">Tune Up Lengkap</option>
+                        <option value="Ban & Velg">Tambal Ban / Ganti Ban & Velg</option>
+                        <option value="Lainnya">Konsultasi Kerusakan Lainnya</option>
+                    </select>
+                </div>
+
+                <button type="submit"
+                    class="btn-shine w-full bg-orange-600 hover:bg-orange-700 text-white font-medium py-3 rounded-lg shadow-lg transition-all flex items-center justify-center gap-2 mt-6 transform hover:-translate-y-0.5 active:translate-y-0">
+                    <i class="fa-solid fa-plus-circle"></i>
+                    <span>Ambil Nomor Antrian Sekarang</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- Daftar Antrian Hari Ini -->
+        <section class="reveal lg:col-span-7 bg-[#18181b] border border-gray-800 rounded-xl p-6 shadow-xl flex flex-col">
+            <div class="flex items-center justify-between mb-6 pb-4 border-b border-gray-800">
+                <h2 class="text-lg font-semibold text-orange-500 uppercase tracking-wider flex items-center gap-2">
+                    <i class="fa-solid fa-list-check"></i> Antrian Hari Ini
+                </h2>
+                <div class="text-xs text-gray-400 bg-gray-900 border border-gray-800 px-3 py-1.5 rounded-lg">
+                    Total: <span id="totalAntrian" class="font-bold text-white">0</span> Antrian Aktif
+                </div>
+            </div>
+
+            <div id="antrianContainer" class="flex-grow space-y-3 overflow-y-auto max-h-[500px] pr-1">
+                <div id="emptyState"
+                    class="border border-dashed border-gray-700 rounded-lg p-12 text-center flex flex-col items-center justify-center text-gray-500">
+                    <i class="fa-solid fa-hourglass-half text-3xl mb-3 text-gray-600 animate-spin"></i>
+                    <p class="text-sm">Menyiapkan data antrian...</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Video sinematik bengkel -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 w-full">
+        <h2 class="reveal text-lg font-semibold text-orange-500 uppercase tracking-wider mb-1"><i class="fa-solid fa-film mr-2"></i>Di Balik Bengkel Kami</h2>
+        <p class="reveal text-xs text-gray-500 mb-5">Klik video untuk menonton dengan suara dan layar lebih besar.</p>
+        <button onclick="openVideoModal('video/bengkel.mp4')" class="reveal video-card video-wide group w-full">
+            <video class="cine-modal" autoplay muted loop playsinline preload="metadata" src="cinematic.mp4"></video>
+            <span class="play-badge"><i class="fa-solid fa-play"></i></span>
+            <span class="video-label"><i class="fa-solid fa-film"></i> DJANCOK SPEEDHOUSE &bull; Cinematic</span>
+        </button>
+    </section>
+
+
+    <!-- Tombol Mengapung WhatsApp (Floating CS Button) -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <button onclick="openCsModal()"
+            class="bg-green-500 hover:bg-green-600 text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center text-2xl transition-all transform hover:scale-110 active:scale-95 animate-pulse-slow relative group">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span
+                class="absolute right-16 bg-[#18181b] border border-green-500/50 text-white text-xs font-medium px-3 py-1.5 rounded-lg shadow-xl opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+                Hubungi CS (Tanya Harga / Antrian)
+            </span>
+        </button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-800 py-6 text-center text-xs text-gray-500 bg-[#121212]">
+        &copy; 2026 DJANCOK SPEEDHOUSE. ALERGI MOTOR PELAN.
+    </footer>
+
+    <!-- Modal Video -->
+    <div id="videoModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300" onclick="if(event.target===this)closeVideoModal()">
+        <div class="relative w-full max-w-3xl mx-4 animate-pop-up">
+            <button onclick="closeVideoModal()" class="absolute -top-10 right-0 text-white/80 hover:text-white text-2xl"><i class="fa-solid fa-xmark"></i></button>
+            <video id="modalVideo" class="cine-modal w-full rounded-xl border border-orange-500/40 shadow-2xl bg-black" controls playsinline></video>
+        </div>
+    </div>
+
+    <!-- Pop-up Modal Sukses Ambil Tiket -->
+    <div id="successModal"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300">
+        <div
+            class="bg-[#18181b] border border-orange-500/50 rounded-2xl p-6 sm:p-8 max-w-md w-full mx-4 shadow-2xl transform scale-95 transition-transform duration-300 animate-pop-up">
+            <div class="text-center">
+                <div
+                    class="w-16 h-16 bg-orange-500/10 border border-orange-500/30 text-orange-500 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+                    <i class="fa-solid fa-ticket"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-1">Antrian Berhasil Dibuat!</h3>
+                <p class="text-xs text-gray-400 mb-6">Simpan nomor tiket Anda atau tunjukkan saat tiba di bengkel.</p>
+
+                <div class="bg-[#111827] border border-gray-800 rounded-xl p-4 mb-6 text-left space-y-2">
+                    <div class="flex justify-between items-center pb-2 border-b border-gray-800">
+                        <span class="text-xs text-gray-400">Nomor Tiket:</span>
+                        <span id="modalNomor" class="text-lg font-bold text-orange-500 font-mono">A-00</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs text-gray-400">Nama Pelanggan:</span>
+                        <span id="modalNama" class="text-sm font-medium text-white">-</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs text-gray-400">Kendaraan & Plat:</span>
+                        <span id="modalKendaraan" class="text-xs font-mono text-gray-300">-</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs text-gray-400">Jenis Layanan:</span>
+                        <span id="modalLayanan" class="text-xs text-orange-400 font-medium">-</span>
+                    </div>
+                </div>
+
+                <div class="flex gap-3">
+                    <button onclick="closeSuccessModal()"
+                        class="flex-1 bg-gray-800 hover:bg-gray-700 text-gray-300 font-medium py-2.5 rounded-lg text-sm transition-colors">
+                        Tutup
+                    </button>
+                    <a id="modalWhatsAppBtn" href="#" target="_blank" rel="noopener noreferrer"
+                        class="flex-1 bg-green-600 hover:bg-green-700 text-white font-medium py-2.5 rounded-lg text-sm transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp"></i> Konfirmasi WA
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pop-up Modal CS WhatsApp (Tanya Harga & Antrian) -->
+    <div id="csModal"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300">
+        <div
+            class="bg-[#18181b] border border-green-500/50 rounded-2xl p-6 sm:p-8 max-w-md w-full mx-4 shadow-2xl transform scale-95 transition-transform duration-300 animate-pop-up">
+            <div class="text-center">
+                <div
+                    class="w-16 h-16 bg-green-500/10 border border-green-500/30 text-green-500 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl animate-bounce">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-1">Pusat Bantuan CS WhatsApp</h3>
+                <p class="text-xs text-gray-400 mb-6">Pilih topik bantuan yang ingin Anda tanyakan kepada mekanik atau
+                    admin kami:</p>
+
+                <div class="space-y-3 mb-6">
+                    <a href="https://wa.me/6289636474858?text=Halo%20Admin,%20saya%20ingin%20konsultasi%20keluhan%20kendaraan%20atau%20darurat%20di%20jalan."
+                        target="_blank"
+                        class="block bg-[#111827] hover:bg-gray-800 border border-gray-800 hover:border-green-500/50 p-3.5 rounded-xl text-left transition-all group">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-white group-hover:text-green-400 transition-colors">💰
+                                Tanya Estimasi Harga Servis / Sparepart</span>
+                            <i
+                                class="fa-solid fa-chevron-right text-xs text-gray-500 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </a>
+                    <a href="https://wa.me/6289636474858?text=Halo%20Admin,%20saya%20ingin%20konsultasi%20keluhan%20kendaraan%20atau%20darurat%20di%20jalan."
+                        target="_blank"
+                        class="block bg-[#111827] hover:bg-gray-800 border border-gray-800 hover:border-green-500/50 p-3.5 rounded-xl text-left transition-all group">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-white group-hover:text-green-400 transition-colors">📋
+                                Cek Status Antrian & Ketersediaan Mekanik</span>
+                            <i
+                                class="fa-solid fa-chevron-right text-xs text-gray-500 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </a>
+                    <a href="https://wa.me/6289636474858?text=Halo%20Admin,%20saya%20ingin%20konsultasi%20keluhan%20kendaraan%20atau%20darurat%20di%20jalan."
+                        target="_blank"
+                        class="block bg-[#111827] hover:bg-gray-800 border border-gray-800 hover:border-green-500/50 p-3.5 rounded-xl text-left transition-all group">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-white group-hover:text-green-400 transition-colors">🔧
+                                Konsultasi Kerusakan</span>
+                            <i
+                                class="fa-solid fa-chevron-right text-xs text-gray-500 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </a>
+                </div>
+
+                <button onclick="closeCsModal()"
+                    class="w-full bg-gray-800 hover:bg-gray-700 text-gray-300 font-medium py-2.5 rounded-lg text-sm transition-colors">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ELEMEN AUDIO / SOUND EFFECT -->
+    <audio id="successSound" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3" preload="auto"></audio>
+    
+
+<!-- SUARA SAMBUTAN OTOMATIS -->
+<audio id="welcomeSound" src="suara welcome.mp3" preload="auto"></audio>
+
+    <!-- Pastikan nama file JS ini SAMA PERSIS dengan nama file script Anda (bengkel.js) -->
+    <script src="bengkel.js"></script>
+</body>
+
+</html>
